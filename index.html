@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sky Hop: Arabic Grammar Adventure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background: #87CEEB; font-family: 'Inter', sans-serif; touch-action: none; }
+        #game-container { position: relative; width: 100vw; height: 100vh; max-width: 450px; margin: auto; }
+        canvas { display: block; width: 100%; height: 100%; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); z-index: 10; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="ui-layer" class="absolute top-0 left-0 w-full p-4 flex justify-between text-white font-bold pointer-events-none">
+        <div id="stats">Lives: ❤️❤️❤️ | Score: 0</div>
+        <div id="progress">Q: 0/10</div>
+    </div>
+    
+    <div id="quiz-overlay" class="overlay hidden">
+        <div class="bg-white p-6 rounded-2xl w-[90%] text-center text-gray-800">
+            <h2 id="q-title" class="text-xl mb-4 font-bold">Question</h2>
+            <div id="q-choices" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let score = 0, lives = 3, questionCount = 0, gameState = 'PLAYING';
+
+const questions = [
+    { q: "ما هو الفاعل في جملة: 'كتب الطالبُ الدرسَ'؟", a: ["الطالبُ", "كتب", "الدرس", "لا شيء"], correct: 0, topic: "الفاعل" },
+    { q: "أيُّ مما يلي يعتبر فاعلاً مرفوعاً؟", a: ["جاءَ الضيفُ", "رأيتُ الضيفَ", "مررتُ بالضيفِ", "لا شيء"], correct: 0, topic: "الفاعل" },
+    { q: "الفاعل دائماً يكون:", a: ["مجروراً", "منصوباً", "مرفوعاً", "مجزوماً"], correct: 2, topic: "الفاعل" },
+    { q: "ما إعراب الفاعل في: 'نجحَ المجتهدون'؟", a: ["ضمة", "فتحة", "واو", "كسرة"], correct: 2, topic: "الفاعل" },
+    { q: "صيغة المبالغة من الفعل 'غفر' هي:", a: ["غافر", "غفور", "مغفور", "استغفار"], correct: 1, topic: "صيغ المبالغة" },
+    { q: "وزن 'فَعّال' من أوزان:", a: ["اسم الفاعل", "اسم المفعول", "صيغ المبالغة", "الصفة المشبهة"], correct: 2, topic: "صيغ المبالغة" },
+    { q: "أيُّ الكلمات التالية صيغة مبالغة؟", a: ["قوي", "حَذِر", "سريع", "مكرم"], correct: 1, topic: "صيغ المبالغة" },
+    { q: "الصفة المشبهة تدل على:", a: ["حدث عارض", "ثبوت وصف", "مبالغة", "طلب"], correct: 1, topic: "الصفة المشبهة" },
+    { q: "أيُّ الكلمات التالية صفة مشبهة؟", a: ["كريم", "ضارب", "مضروب", "أكرم"], correct: 0, topic: "الصفة المشبهة" },
+    { q: "الصفة المشبهة تشتق غالباً من فعل:", a: ["متعد", "لازم", "مبني للمجهول", "مزيد"], correct: 1, topic: "الصفة المشبهة" }
+];
+
+function resize() {
+    canvas.width = canvas.clientWidth * window.devicePixelRatio;
+    canvas.height = canvas.clientHeight * window.devicePixelRatio;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function gameLoop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Draw Background (Green Nature)
+    ctx.fillStyle = '#90EE90';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw simple clouds
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(canvas.width/2, 100, 50, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Draw Frog
+    ctx.fillStyle = '#228B22';
+    ctx.beginPath();
+    ctx.arc(canvas.width/2, canvas.height - 150, 30, 0, Math.PI * 2);
+    ctx.fill();
+    
+    requestAnimationFrame(gameLoop);
+}
+
+window.onload = () => {
+    gameLoop();
+};
+</script>
+</body>
+</html>
